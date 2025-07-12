@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caregiver Daily Logbook</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-user-md"></i> Caregiver Daily Logbook</h1>
+                <div class="patient-header">
+                    <div class="patient-selector">
+                        <select id="patientSelect">
+                            <option value="">Select Patient</option>
+                        </select>
+                        <div class="patient-actions">
+                            <button id="addPatientBtn" class="btn-icon" title="Add Patient">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button id="editPatientBtn" class="btn-icon" title="Edit Patient">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button id="deletePatientBtn" class="btn-icon" title="Delete Patient">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button id="searchPatientBtn" class="btn-icon" title="Search Patient">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="current-date">
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="overview">
+                <i class="fas fa-home"></i> Overview
+            </button>
+            <button class="tab-btn" data-tab="medication">
+                <i class="fas fa-pills"></i> Medication
+            </button>
+            <button class="tab-btn" data-tab="activities">
+                <i class="fas fa-tasks"></i> Activities
+            </button>
+            <button class="tab-btn" data-tab="health">
+                <i class="fas fa-heartbeat"></i> Health
+            </button>
+            <button class="tab-btn" data-tab="appointments">
+                <i class="fas fa-calendar"></i> Appointments
+            </button>
+            <button class="tab-btn" data-tab="notes">
+                <i class="fas fa-sticky-note"></i> Notes
+            </button>
+            <button class="tab-btn" data-tab="review">
+                <i class="fas fa-chart-line"></i> Review
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="overview-grid">
+                    <div class="caregiver-info card">
+                        <h3><i class="fas fa-user-nurse"></i> Caregiver Information</h3>
+                        <div class="form-group">
+                            <label for="caregiverName">Caregiver Name:</label>
+                            <input type="text" id="caregiverName" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="generalObservations">General Observations:</label>
+                            <textarea id="generalObservations" placeholder="Enter general observations for today"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="daily-tasks card">
+                        <h3><i class="fas fa-clipboard-list"></i> Daily Tasks</h3>
+                        <div class="task-input">
+                            <input type="text" id="newTask" placeholder="Add new task">
+                            <button id="addTaskBtn" class="btn-primary">Add</button>
+                        </div>
+                        <div id="taskList" class="task-list"></div>
+                    </div>
+
+                    <div class="meals-section card">
+                        <h3><i class="fas fa-utensils"></i> Meals</h3>
+                        <div class="meal-entry">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mealType">Type:</label>
+                                    <select id="mealType">
+                                        <option value="breakfast">Breakfast</option>
+                                        <option value="lunch">Lunch</option>
+                                        <option value="dinner">Dinner</option>
+                                        <option value="snack">Snack</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mealTime">Time:</label>
+                                    <input type="time" id="mealTime">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="mealDescription">Description:</label>
+                                <input type="text" id="mealDescription" placeholder="What was eaten">
+                            </div>
+                            <div class="form-group">
+                                <label for="mealNotes">Notes:</label>
+                                <textarea id="mealNotes" placeholder="Additional notes"></textarea>
+                            </div>
+                            <button id="addMealBtn" class="btn-primary">Add Meal</button>
+                        </div>
+                        <div id="mealsList" class="entries-list"></div>
+                    </div>
+
+                    <div class="bowel-movements card">
+                        <h3><i class="fas fa-prescription-bottle"></i> Bowel Movements</h3>
+                        <div class="bowel-entry">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bristolScale">Bristol Scale:</label>
+                                    <select id="bristolScale">
+                                        <option value="1">Type 1 - Separate hard lumps</option>
+                                        <option value="2">Type 2 - Lumpy and sausage like</option>
+                                        <option value="3">Type 3 - A sausage shape with cracks</option>
+                                        <option value="4">Type 4 - Like a smooth, soft sausage</option>
+                                        <option value="5">Type 5 - Soft blobs with clear-cut edges</option>
+                                        <option value="6">Type 6 - Mushy consistency with ragged edges</option>
+                                        <option value="7">Type 7 - Liquid consistency with no solid pieces</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bowelTime">Time:</label>
+                                    <input type="time" id="bowelTime">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bowelColor">Color:</label>
+                                    <input type="text" id="bowelColor" placeholder="e.g., brown, dark brown">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bowelConsistency">Consistency:</label>
+                                    <input type="text" id="bowelConsistency" placeholder="e.g., soft, hard">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bowelNotes">Notes:</label>
+                                <textarea id="bowelNotes" placeholder="Additional notes"></textarea>
+                            </div>
+                            <button id="addBowelBtn" class="btn-primary">Add Entry</button>
+                        </div>
+                        <div id="bowelList" class="entries-list"></div>
+                    </div>
+
+                    <div class="sleep-section card">
+                        <h3><i class="fas fa-bed"></i> Sleep</h3>
+                        <div class="sleep-entry">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sleepStart">Start Time:</label>
+                                    <input type="time" id="sleepStart">
+                                </div>
+                                <div class="form-group">
+                                    <label for="sleepEnd">End Time:</label>
+                                    <input type="time" id="sleepEnd">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="sleepQuality">Quality:</label>
+                                <select id="sleepQuality">
+                                    <option value="excellent">Excellent</option>
+                                    <option value="good">Good</option>
+                                    <option value="fair">Fair</option>
+                                    <option value="poor">Poor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="sleepNotes">Notes:</label>
+                                <textarea id="sleepNotes" placeholder="Sleep quality notes"></textarea>
+                            </div>
+                            <button id="addSleepBtn" class="btn-primary">Add Sleep Entry</button>
+                        </div>
+                        <div id="sleepList" class="entries-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medication Tab -->
+            <div id="medication" class="tab-content">
+                <div class="medication-grid">
+                    <div class="add-medication card">
+                        <h3><i class="fas fa-plus-circle"></i> Add Medication</h3>
+                        <div class="form-group">
+                            <label for="medName">Medication Name:</label>
+                            <input type="text" id="medName" placeholder="Enter medication name">
+                        </div>
+                        <div class="form-group">
+                            <label for="medDosage">Dosage:</label>
+                            <input type="text" id="medDosage" placeholder="e.g., 10mg">
+                        </div>
+                        <div class="form-group">
+                            <label for="medTime">Scheduled Time:</label>
+                            <input type="time" id="medTime">
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="medAlarm"> Enable Alarm
+                            </label>
+                        </div>
+                        <button id="addMedBtn" class="btn-primary">Add Medication</button>
+                    </div>
+
+                    <div class="medication-list card">
+                        <h3><i class="fas fa-pills"></i> Medications</h3>
+                        <div id="medicationsList"></div>
+                    </div>
+
+                    <div class="medication-log card">
+                        <h3><i class="fas fa-history"></i> Medication Log</h3>
+                        <div id="medicationLog"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activities Tab -->
+            <div id="activities" class="tab-content">
+                <div class="activities-grid">
+                    <div class="life-skills card">
+                        <h3><i class="fas fa-user-check"></i> Life Skills</h3>
+                        <div class="activity-group">
+                            <div class="activity-item">
+                                <span class="activity-name">Hygiene</span>
+                                <select class="assistance-level" data-activity="hygiene">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-name">Dressing</span>
+                                <select class="assistance-level" data-activity="dressing">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-name">Bathing</span>
+                                <select class="assistance-level" data-activity="bathing">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meals-activities card">
+                        <h3><i class="fas fa-utensils"></i> Meals</h3>
+                        <div class="activity-group">
+                            <div class="activity-item">
+                                <span class="activity-name">Breakfast</span>
+                                <select class="assistance-level" data-activity="breakfast">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-name">Lunch</span>
+                                <select class="assistance-level" data-activity="lunch">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-name">Snack</span>
+                                <select class="assistance-level" data-activity="snack">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-name">Dinner</span>
+                                <select class="assistance-level" data-activity="dinner">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hydration-exercise card">
+                        <h3><i class="fas fa-tint"></i> Hydration & Exercise</h3>
+                        <div class="activity-group">
+                            <div class="activity-item">
+                                <span class="activity-name">Hydration (Water Intake)</span>
+                                <select class="assistance-level" data-activity="hydration">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-name">Exercise</span>
+                                <select class="assistance-level" data-activity="exercise">
+                                    <option value="">Select Status</option>
+                                    <option value="independent">Independent</option>
+                                    <option value="minimal">Minimal Assistance</option>
+                                    <option value="moderate">Moderate Assistance</option>
+                                    <option value="maximum">Maximum Assistance</option>
+                                    <option value="dependent">Dependent</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-summary card">
+                        <h3><i class="fas fa-check-circle"></i> Activity Summary</h3>
+                        <div id="activitySummary"></div>
+                        <button id="saveActivitiesBtn" class="btn-primary">Save Activities</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Tab -->
+            <div id="health" class="tab-content">
+                <div class="health-grid">
+                    <div class="vital-card card">
+                        <h4><i class="fas fa-thermometer-half"></i> Temperature</h4>
+                        <div class="vital-input">
+                            <input type="number" id="temperature" placeholder="°F" step="0.1">
+                            <button onclick="saveVital('temperature')" class="btn-primary">Save</button>
+                        </div>
+                        <div class="vital-display" id="temperatureDisplay"></div>
+                    </div>
+
+                    <div class="vital-card card">
+                        <h4><i class="fas fa-heartbeat"></i> Blood Pressure</h4>
+                        <div class="vital-input">
+                            <input type="text" id="bloodPressure" placeholder="120/80">
+                            <button onclick="saveVital('bloodPressure')" class="btn-primary">Save</button>
+                        </div>
+                        <div class="vital-display" id="bloodPressureDisplay"></div>
+                    </div>
+
+                    <div class="vital-card card">
+                        <h4><i class="fas fa-heart"></i> Heart Rate</h4>
+                        <div class="vital-input">
+                            <input type="number" id="heartRate" placeholder="BPM">
+                            <button onclick="saveVital('heartRate')" class="btn-primary">Save</button>
+                        </div>
+                        <div class="vital-display" id="heartRateDisplay"></div>
+                    </div>
+
+                    <div class="vital-card card">
+                        <h4><i class="fas fa-lungs"></i> Oxygen Level</h4>
+                        <div class="vital-input">
+                            <input type="number" id="oxygenLevel" placeholder="%" min="0" max="100">
+                            <button onclick="saveVital('oxygenLevel')" class="btn-primary">Save</button>
+                        </div>
+                        <div class="vital-display" id="oxygenLevelDisplay"></div>
+                    </div>
+
+                    <div class="vital-card card">
+                        <h4><i class="fas fa-tint"></i> Blood Sugar - Fasting</h4>
+                        <div class="vital-input">
+                            <input type="number" id="bloodSugarFasting" placeholder="mg/dL">
+                            <button onclick="saveVital('bloodSugarFasting')" class="btn-primary">Save</button>
+                        </div>
+                        <div class="vital-display" id="bloodSugarFastingDisplay"></div>
+                    </div>
+
+                    <div class="vital-card card">
+                        <h4><i class="fas fa-tint"></i> Blood Sugar - After Breakfast</h4>
+                        <div class="vital-input">
+                            <input type="number" id="bloodSugarBreakfast" placeholder="mg/dL">
+                            <button onclick="saveVital('bloodSugarBreakfast')" class="btn-primary">Save</button>
+                        </div>
+                        <div class="vital-display" id="bloodSugarBreakfastDisplay"></div>
+                    </div>
+
+                    <div class="vital-card card">
+                        <h4><i class="fas fa-tint"></i> Blood Sugar - Random</h4>
+                        <div class="vital-input">
+                            <input type="number" id="bloodSugarRandom" placeholder="mg/dL">
+                            <button onclick="saveVital('bloodSugarRandom')" class="btn-primary">Save</button>
+                        </div>
+                        <div class="vital-display" id="bloodSugarRandomDisplay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Tab -->
+            <div id="appointments" class="tab-content">
+                <div class="appointments-grid">
+                    <div class="add-appointment card">
+                        <h3><i class="fas fa-plus-circle"></i> Schedule Appointment</h3>
+                        <div class="form-group">
+                            <label for="appointmentType">Type:</label>
+                            <select id="appointmentType">
+                                <option value="doctor">👨‍⚕️ Doctor Visit</option>
+                                <option value="dentist">🦷 Dentist</option>
+                                <option value="therapy">💆‍♀️ Therapy</option>
+                                <option value="specialist">🔬 Specialist</option>
+                                <option value="lab">🧪 Lab Work</option>
+                                <option value="other">📋 Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentDate">Date:</label>
+                            <input type="date" id="appointmentDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Time:</label>
+                            <input type="time" id="appointmentTime">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentNotes">Notes:</label>
+                            <textarea id="appointmentNotes" placeholder="Additional notes"></textarea>
+                        </div>
+                        <button id="addAppointmentBtn" class="btn-primary">Schedule Appointment</button>
+                    </div>
+
+                    <div class="appointments-list card">
+                        <h3><i class="fas fa-calendar-alt"></i> Upcoming Appointments</h3>
+                        <div id="appointmentsList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Tab -->
+            <div id="notes" class="tab-content">
+                <div class="notes-container">
+                    <div class="notes-editor card">
+                        <h3><i class="fas fa-edit"></i> Daily Notes & Observations</h3>
+                        <div class="form-group">
+                            <label for="dailyNotes">Notes for Today:</label>
+                            <textarea id="dailyNotes" placeholder="Enter your observations, concerns, or any other notes for today..."></textarea>
+                        </div>
+                        <button id="saveNotesBtn" class="btn-primary">Save Notes</button>
+                    </div>
+                    
+                    <div class="notes-history card">
+                        <h3><i class="fas fa-history"></i> Notes History</h3>
+                        <div id="notesHistory"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Tab -->
+            <div id="review" class="tab-content">
+                <div class="review-grid">
+                    <div class="stats-card card">
+                        <h3><i class="fas fa-chart-pie"></i> Medication Compliance</h3>
+                        <div id="medicationStats"></div>
+                    </div>
+
+                    <div class="stats-card card">
+                        <h3><i class="fas fa-tasks"></i> Task Completion</h3>
+                        <div id="taskStats"></div>
+                    </div>
+
+                    <div class="stats-card card">
+                        <h3><i class="fas fa-chart-line"></i> Vital Signs Trends</h3>
+                        <div id="vitalStats"></div>
+                    </div>
+
+                    <div class="stats-card card">
+                        <h3><i class="fas fa-calendar-check"></i> Activity Overview</h3>
+                        <div id="activityStats"></div>
+                    </div>
+
+                    <div class="share-section card">
+                        <h3><i class="fas fa-share-alt"></i> Share Report</h3>
+                        <div class="share-options">
+                            <button id="generateReportBtn" class="btn-primary">Generate Report</button>
+                            <button id="shareReportBtn" class="btn-secondary">Share Report</button>
+                        </div>
+                        <div id="reportOutput"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Patient Modal -->
+        <div id="patientModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="patientModalTitle">Add Patient</h2>
+                <form id="patientForm">
+                    <div class="form-group">
+                        <label for="patientName">Name:</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">Age:</label>
+                        <input type="number" id="patientAge" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientGender">Gender:</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact:</label>
+                        <input type="text" id="emergencyContact" placeholder="Name and phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="medicalHistory">Medical History:</label>
+                        <textarea id="medicalHistory" placeholder="Enter medical history"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhoto">Photo (optional):</label>
+                        <input type="file" id="patientPhoto" accept="image/*">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Save Patient</button>
+                        <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notification for medications -->
+        <div id="medicationNotification" class="notification">
+            <div class="notification-content">
+                <h3>Medication Reminder</h3>
+                <p id="medicationText"></p>
+                <button id="takenBtn" class="btn-primary">I've taken it</button>
+                <button id="dismissBtn" class="btn-secondary">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
